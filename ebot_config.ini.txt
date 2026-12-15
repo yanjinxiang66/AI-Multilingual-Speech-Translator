@@ -1,0 +1,7 @@
+[api]
+API_KEY = 'YOUR-API-KEY'
+MODEL = 'gemini-3.8-flash'
+FALLBACK_MODEL = 'gemini-3.1-flash-lite'
+ENDPOINT = 'https://generativelanguage.googleapis.com/v1beta/models'
+TIMEOUT = 30
+ALLOW_WEB_SETTINGS = false

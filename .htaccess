@@ -1,0 +1,24 @@
+# Disable directory listing
+Options -Indexes
+
+# Block direct access to INI, template, log, markdown, and archive files
+<FilesMatch "\.(ini|ini\.txt|log|md|zip)$">
+    <IfModule mod_authz_core.c>
+        Require all denied
+    </IfModule>
+    <IfModule !mod_authz_core.c>
+        Order allow,deny
+        Deny from all
+    </IfModule>
+</FilesMatch>
+
+# Explicitly protect ebot_config files
+<Files ~ "^ebot_config">
+    <IfModule mod_authz_core.c>
+        Require all denied
+    </IfModule>
+    <IfModule !mod_authz_core.c>
+        Order allow,deny
+        Deny from all
+    </IfModule>
+</Files>
